@@ -47,7 +47,6 @@ def validar_registro(datos, password, password2):
 
     return errores
 
-@login_required
 def registro(request):
     if request.user.is_authenticated:
         return redirect("inicio")
@@ -84,7 +83,6 @@ def registro(request):
 
     return render(request, "app_usuarios/registro.html", {"errores": errores, "datos": datos})
 
-@login_required
 def iniciar_sesion(request):
     if request.user.is_authenticated:
         return redirect("inicio")

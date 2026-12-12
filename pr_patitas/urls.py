@@ -10,7 +10,9 @@ admin.site.site_title = "Patitas del Valle"
 admin.site.index_title = "Panel de gestión"
 
 urlpatterns = [
-    path('admi/', admin.site.urls),
+    path('admin/', admin.site.urls),
+    path('', views.inicio, name='inicio'),
+    path('usuarios/', include('app_usuarios.urls')),
     path('catalogo/', include('app_catalogo.urls')),
     path('tienda/', include('app_pedidos.urls')),
     path('agenda/', include('app_agenda.urls')),
