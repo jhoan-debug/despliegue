@@ -1,0 +1,8 @@
+body { background-color: #fbf7f2; }
+.barra-patitas, .pie-patitas { background-color: #2f5d50; }
+.pie-patitas { color: #e8efe9; }
+.portada { background-color: #2f5d50; color: white; border-radius: 1rem; padding: 3rem 2rem; }
+.imagen-producto { height: 180px; object-fit: cover; }
+.sin-imagen { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3rem; background-color: #e8efe9; }
+.precio { color: #2f5d50; font-weight: bold; }
+.etiqueta { background-color: #2f5d50; }
