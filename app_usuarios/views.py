@@ -45,6 +45,11 @@ def validar_registro(datos, password, password2):
         except ValidationError as error:
             errores.extend(error.messages)
 
+    # No se permiten espacios en usuario, correo ni contraseña
+    for texto, nombre in ((datos["username"], "usuario"), (datos["email"], "correo"), (password, "contraseña")):
+        if any(letra.isspace() for letra in texto):
+            errores.append(f"No se permiten espacios en el campo {nombre}.")
+
     return errores
 
 def registro(request):
@@ -58,7 +63,13 @@ def registro(request):
         datos = {campo: request.POST.get(campo, "").strip() for campo in CAMPOS_REGISTRO}
         password = request.POST.get("password", "")
         password2 = request.POST.get("password2", "")
+        # Se revisa el texto tal como llegó, antes de quitarle espacios
         errores = validar_registro(datos, password, password2)
+        for campo, nombre in (("username", "usuario"), ("email", "correo")):
+            original = request.POST.get(campo, "")
+            mensaje = f"No se permiten espacios en el campo {nombre}."
+            if original != original.strip() and mensaje not in errores:
+                errores.append(mensaje)
 
         if not errores:
             usuario = User.objects.create_user(
