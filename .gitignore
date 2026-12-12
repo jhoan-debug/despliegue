@@ -1,23 +1,26 @@
-
-vtres123/
-env/
+# Entorno virtual
 venv/
-ENV/
+.venv/
+env/
 
-# Archivos compilados de Python
-**/__pycache__/
-*.py[cod]
-*$py.class
+# Python
+__pycache__/
+*.pyc
 
-# Base de datos local (Por defecto en Django para desarrollo)
-*.sqlite3
-
-# Archivos de configuración del entorno y llaves secretas
+# Secretos y datos locales (NUNCA se suben a GitHub)
 .env
-.secrets
+db.sqlite3
+media/
 
-# Carpetas de configuración de editores (Opcional pero recomendado)
+# Archivos que se generan al desplegar
+staticfiles/
+
+# Editor y sistema
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
 
-media/
+# Informes locales
+revision_despliegue.csv
+resultados.xml
