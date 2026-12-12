@@ -1,6 +1,8 @@
 from django.contrib.auth.models import Group, User
 from django.test import TestCase
 from django.urls import reverse
+from app_catalogo.models import Servicio
+from .models import Mascota
 
 from .models import Perfil
 from .permisos import ROL_ADMINISTRADOR, ROL_CLIENTE, crear_roles, es_administrador
@@ -136,3 +138,23 @@ class RolesTests(TestCase):
         self.client.force_login(self.admin)
         respuesta = self.client.get("/admin/app_catalogo/producto/")
         self.assertEqual(respuesta.status_code, 200)
+
+"""pruebas propias (3)"""
+class MisPruebas(TestCase):
+    def test_la_portada_carga(self):
+        respuesta = self.client.get(reverse("inicio"))
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, "Todo para su mejor amigo")
+
+    def test_un_servicio_nuevo_aparece_en_la_lista(self):
+        Servicio.objects.create(nombre="Guardería de día", tipo="PASEO", precio=40000)
+        respuesta = self.client.get(reverse("lista_servicios"))
+        self.assertContains(respuesta, "Guardería de día")
+
+    def test_no_se_guarda_una_mascota_de_50_anios(self):
+        usuario = User.objects.create_user("sofia", password="ClaveSegura#2026")
+        self.client.force_login(usuario)
+        datos = {"nombre": "Matusalén", "especie": "GATO", "edad_anios": "50"}
+        respuesta = self.client.post(reverse("nueva_mascota"), datos)
+        self.assertContains(respuesta, "La edad debe ser un número entero entre 0 y 40.")
+        self.assertEqual(Mascota.objects.count(), 0)
