@@ -103,7 +103,10 @@ def registro(request):
             mensaje = f"No se permiten espacios en el campo {nombre}."
             if original != original.strip() and mensaje not in errores:
                 errores.append(mensaje)
-
+        for campo, nombre in (("telefono", "teléfono"), ("barrio", "barrio"), ("direccion", "dirección")):
+            if request.POST.get(campo, "") and not datos[campo]:
+                errores.append(f"El campo {nombre} no puede tener solo espacios.") 
+#como tal ya hacia la validacion de lugar de entrega al momento de pedir un producto
         if not errores:
             usuario = User.objects.create_user(
                 username=datos["username"],
