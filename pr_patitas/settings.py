@@ -165,7 +165,7 @@ if not DEBUG:
     }
 
 # Correo: con BREVO_API_KEY se envía de verdad; sin ella aparece en la terminal
-DEFAULT_FROM_EMAIL = os.environ.get("CORREO_REMITENTE", "no-responder@patitas.example")
+DEFAULT_FROM_EMAIL = os.environ.get("CORREO_REMITENTE", "jhoancuesta034@gmail.com")
 if os.environ.get("BREVO_API_KEY"):
     EMAIL_BACKEND = "pr_patitas.correo.BrevoBackend"
 else:
