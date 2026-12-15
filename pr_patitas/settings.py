@@ -163,3 +163,10 @@ if not DEBUG:
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
         "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
     }
+
+# Correo: con BREVO_API_KEY se envía de verdad; sin ella aparece en la terminal
+DEFAULT_FROM_EMAIL = os.environ.get("CORREO_REMITENTE", "no-responder@patitas.example")
+if os.environ.get("BREVO_API_KEY"):
+    EMAIL_BACKEND = "pr_patitas.correo.BrevoBackend"
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
