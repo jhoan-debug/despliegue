@@ -124,7 +124,9 @@ def registro(request):
 
             try:
                 enviar_enlace_activacion(request, usuario)
-            except Exception:
+            except Exception as error:
+                detalle = error.read().decode() if hasattr(error, "read") else ""
+                print("ERROR CORREO:", error, detalle, flush=True)
                 usuario.delete()
                 errores.append("No pudimos enviar el correo de confirmación. Intente más tarde.")
             else:
