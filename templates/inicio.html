@@ -1,17 +1,26 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block titulo %}Inicio{% endblock %}
 
 {% block contenido %}
-<section class="portada text-center mb-5">
-  <h1 class="display-5">Todo para su mejor amigo, en Cali</h1>
+<section class="portada">
+  <h1>Todo para su mejor amigo, en Cali</h1>
   <p class="lead">Alimento, accesorios y servicios de peluquería, veterinaria y paseos con cita.</p>
-  <a class="btn btn-light btn-lg me-2" href="{% url 'lista_productos' %}">Ver productos</a>
+  <a class="btn btn-light btn-lg me-2" href="{% url 'lista_productos' %}">Ver productos <i class="bi bi-arrow-right"></i></a>
   <a class="btn btn-outline-light btn-lg" href="{% url 'lista_servicios' %}">Agendar un servicio</a>
+  <div class="confianza">
+    <span><i class="bi bi-shield-check"></i> Compra segura</span>
+    <span><i class="bi bi-calendar-check"></i> Citas confirmadas</span>
+    <span><i class="bi bi-geo-alt"></i> Cali, Valle del Cauca</span>
+  </div>
 </section>
 
-<h2 class="mb-3">Productos destacados</h2>
-<div class="row g-3 mb-5">
+<div class="titulo-seccion" style="margin-top:2.5rem">
+  <div><h2>Productos destacados</h2><p>No se pierda estos productos populares</p></div>
+  <a href="{% url 'lista_productos' %}">Ver todos <i class="bi bi-arrow-right"></i></a>
+</div>
+<div class="row g-4 mb-5">
   {% for producto in destacados %}
   <div class="col-sm-6 col-lg-3">
     <div class="card tarjeta-producto h-100">
@@ -20,11 +29,13 @@
       {% else %}
       <div class="sin-imagen">Imagen no disponible</div>
       {% endif %}
+      <span class="pastilla">Quedan {{ producto.stock }}</span>
       <div class="card-body">
+        <span class="badge etiqueta mb-2">{{ producto.categoria.nombre }}</span>
         <h5 class="card-title">{{ producto.nombre }}</h5>
-        <p class="precio mb-2">${{ producto.precio|floatformat:0 }}</p>
-        <a class="btn btn-sm btn-success" href="{% url 'detalle_producto' producto.id %}">Ver detalle</a>
+        <p class="precio mb-0">${{ producto.precio|floatformat:0 }}</p>
       </div>
+      <div class="card-footer"><a class="btn btn-sm btn-success" href="{% url 'detalle_producto' producto.id %}">Ver detalle</a></div>
     </div>
   </div>
   {% empty %}
@@ -32,15 +43,18 @@
   {% endfor %}
 </div>
 
-<h2 class="mb-3">Nuestros servicios</h2>
-<div class="row g-3">
+<div class="titulo-seccion" style="margin-top:0">
+  <div><h2>Nuestros servicios</h2><p>Reserve su cita en línea</p></div>
+  <a href="{% url 'lista_servicios' %}">Ver todos <i class="bi bi-arrow-right"></i></a>
+</div>
+<div class="row g-4">
   {% for servicio in servicios %}
   <div class="col-md-4">
     <div class="card tarjeta-servicio h-100">
       <div class="card-body">
         <span class="badge etiqueta mb-2">{{ servicio.get_tipo_display }}</span>
         <h5 class="card-title">{{ servicio.nombre }}</h5>
-        <p class="card-text">{{ servicio.descripcion }}</p>
+        <p class="card-text text-muted">{{ servicio.descripcion }}</p>
         <p class="precio mb-0">${{ servicio.precio|floatformat:0 }}</p>
       </div>
     </div>

@@ -49,7 +49,7 @@ def cantidad_total(request):
 
 
 def detallar(request):
-    """Devuelve (items, total) consultando los productos reales en la base de datos."""
+    #Devuelve (items, total) consultando los productos reales en la base de datos.
     carrito = leer(request)
     ids = [int(clave) for clave in carrito]
     productos = Producto.objects.filter(id__in=ids)
@@ -65,7 +65,7 @@ def detallar(request):
 
 
 def entero(valor, defecto=1):
-    """Convierte a entero un dato recibido del formulario; si no es válido devuelve 'defecto'."""
+    #Convierte a entero un dato recibido del formulario; si no es válido devuelve 'defecto'.
     try:
         return int(valor)
     except (TypeError, ValueError):
